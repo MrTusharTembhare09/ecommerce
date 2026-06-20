@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ecommerce_users
+    username: postgres
+    password: Admin@24
+  jpa:
+    hibernate:
+      ddl-auto: validate   # It never let hibernate auto-create schema - Flyway owns it
+    show-sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8081
